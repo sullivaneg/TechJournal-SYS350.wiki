@@ -1,0 +1,27 @@
+# Overview
+Welcome to the TechJournal-SYS350 wiki! This page contains my labs and documentation from Champlain College's SYS350: Enterprise Virtualization class.
+
+# Course Description
+From the syllabus: "This advanced course will concentrate on current server based virtualization solutions used in the modern enterprise. This investigation will include Docker and KVM and how these technologies can be leveraged for server consolidation and automation."
+
+# Learning Objectives
+* Hypervisor installation
+* Virtual networking
+* Network Storage Integration (NFS, ISCSI)
+* Clustering and Failover
+* Virtualization API's and automation of deployment
+* Integration of Server virtualization platforms with Microsoft Active Directory.
+
+# Tech Lab Journals
+
+## Module 2: 
+> [[Week 2 Notes]]<br>
+> [[Week 2 - KVM and Docker Setup]]<br>
+> [[]]<br>
+> [[]]
+
+## Module 3: 
+> [[Week 3 Notes]]<br>
+> [[]]<br>
+> [[]]<br>
+> [[]]
