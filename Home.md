@@ -17,8 +17,6 @@ From the syllabus: "This advanced course will concentrate on current server base
 ## Module 2: 
 > [[Week 2 Notes]]<br>
 > [[Week 2 - KVM and Docker Setup]]<br>
-> [[]]<br>
-> [[]]
 
 ## Module 3: 
 > [[Week 3 Notes]]<br>
