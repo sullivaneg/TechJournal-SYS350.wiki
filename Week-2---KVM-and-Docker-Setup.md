@@ -44,4 +44,57 @@ The CPU must have Intel VT-x or AMD-V extensions, and these must be enabled in t
  </details>
 
 # Managing VMs with virsh
+"virsh is the command-line tool for managing virtual machines through libvirt. It communicates with the
+libvirtd daemon to control VM lifecycle, modify configurations, and manage virtual resources. All virsh
+operations require libvirt to be running and the user to have appropriate permissions (typically membership
+in the libvirt group or root access)."
 
+## VM Lifecycle Commands (**This is just Info** this step won't work until you create VM's later)
+1. List all VMs -> `virsh list --all` -> can access the web console from the link in the result
+2. Start a VM -> `virsh start ubuntu-server`
+3. Graceful Shutdown -> `virsh shutdown ubuntu-server`
+4. Force Stop -> `virsh destroy ubuntu-server`
+5. Suspend -> `virsh suspend ubuntu-server`
+6. Resume from Suspend -> `virsh resume ubuntu-server`
+
+## VM Definitions with dumpxml and define (**This is just Info** this step won't work until you create VM's later)
+1. Export VM definition to XML file -> `virsh dumpxml ubuntu-server > ubuntu-server.xml`
+2. Define a VM from XML (creates the VM without starting it) -> `virsh define ubuntu-server.xml`
+3. Undefine a VM (removes definition, does not affect disk images) -> `virsh undefine ubuntu-server`
+4. Edit VM definition in place -> `virsh edit ubuntu-server`
+
+# Creating VMs with virt-install
+## virt-install Syntax 
+```    
+# Essential flags for virt-install    
+virt-install \    
+-name vm-name \   
+-ram 2048 \   
+-vcpus 2 \     
+-disk path=/var/lib/libvirt/images/vm-name.qcow2,size=20 \    
+-cdrom /path/to/install.iso \    
+-os-variant ubuntu22.04 \    
+-network bridge=virbr0 \    
+-graphics vnc,listen=0.0.0.0 \    
+-boot uefi    
+```
+## Creating a Linux VM
+1. Download Ubuntu Server 22.04 ISO
+```
+wget -P /var/lib/libvirt/images/ \
+https://releases.ubuntu.com/22.04/ubuntu-22.04.5-live-server-amd64.iso
+```
+
+2. Create Ubuntu VM
+```
+virt-install \
+-name ubuntu-server \
+-ram 4096 \
+-vcpus 4 \
+-disk path=/var/lib/libvirt/images/ubuntu-server.qcow2,size=40,format=qcow2 \
+-cdrom /var/lib/libvirt/images/ubuntu-22.04.5-live-server-amd64.iso \
+-os-variant ubuntu22.04 \
+-network bridge=virbr0 \
+-graphics vnc,listen=127.0.0.1,port=-1 \
+-boot uefi
+```
