@@ -98,3 +98,136 @@ virt-install \
 -graphics vnc,listen=127.0.0.1,port=-1 \
 -boot uefi
 ```
+
+3. Install with Default Info
+After you get to a screen in the terminal that hangs with the message that reads:
+```
+Domain is still running. Installation may be in progress.
+Waiting for the installation to complete.
+```
+
+Login to your server using Cockpit and click on "Virtual Machines" and complete the
+installation. https: /yourServerIP:9090 and login with your cncs-sysadmin credentials. When
+you get to the end of the install and reboot, the console you were in will return to the
+CLI.
+
+<details><summary><b>Click to see Deliverable/Task 5 - Ubuntu VM Installed</b></summary>
+<img width="1399" height="683" alt="image" src="https://github.com/user-attachments/assets/21062f16-6751-4f51-b9f5-63ca52fbca1e" />
+ </details>
+
+## Creating a Windows VM (for reference only)
+```
+virt-install \
+-name win-server \
+-ram 8192 \
+-vcpus 4 \
+-disk path=/var/lib/libvirt/images/win-server.qcow2,size=80,format=qcow2 \
+-cdrom /var/lib/libvirt/images/WindowsServer2022.iso \
+-disk path=/var/lib/libvirt/virtio-win.iso,device=cdrom,bus=sata \
+-os-variant win2022 \
+-network bridge=virbr0,model=virtio \
+-graphics vnc,listen=0.0.0.0,port=-1 \
+-boot uefi
+```
+
+## Copy-on-Write and Snapshots
+* Create a snapshot of a running Vm's disk
+```
+virsh snapshot-create-as --domain ubuntu-server \
+    -- name "pre-upgrade" \
+    --description "Snapshot before system upgrade"
+```
+* List snapshots for a VM -> `virsh snapshot-list ubuntu-server`
+* Revert to a snapshot -> `virsh snapshot-revert ubuntu-server -snapshotname "pre-upgrade"`
+* Delete a snapshot -> `virsh snapshot-delete ubuntu-server -snapshotname "pre-upgrade"`
+
+<details><summary><b>Click to see Deliverable/Task 5 - Ubuntu VM Installed</b></summary>
+<img width="517" height="95" alt="image" src="https://github.com/user-attachments/assets/3d6a22cd-135e-40c6-b1a1-a7ae9166f4c3" />
+ </details>
+
+# Essential Docker Commands
+1. Install Docker -> `sudo apt install docker.io docker-compose-v2`
+2. Pull an image from a registry -> `sudo docker pull nginx:latest`
+3. Run a container
+```
+docker run -d \
+--name web-server \
+-p 8080:80 \
+-v /data/nginx/html:/usr/share/nginx/html:ro \
+nginx:latest
+```
+
+4. List running containers -> `docker ps`
+5. List all containers -> `docker ps -a`
+6. View container logs -> `docker logs -f web-server`
+7. Execute a command in a running container -> `docker exec -it web-server /bin/bash`
+8. Stop and remove a container -> `docker stop web-server` -> `docker rm web-server`
+9. Remove an image -> `docker rmi nginx:latest`
+
+<details><summary><b>Click to see Deliverable/Task 6 - Docker Installation</b></summary>
+<img width="1098" height="98" alt="image" src="https://github.com/user-attachments/assets/be6f3c3f-872e-4258-93fb-7e36780ca265" />
+ </details>
+
+# Docker Compose
+Add all of this information into docker-compose.yml.
+```
+# docker-compose.yml
+# Defines a three-tier application: web server, app, and database
+# Top-level 'services' key lists each container in the stack
+services:
+# Frontend: Nginx reverse proxy serving static files
+web:
+# Pull the Nginx image from Docker Hub
+image: nginx:latest
+ports:
+# Map host port 8080 to container port 80
+- "8080:80"
+volumes:
+# Mount local ./html directory into Nginx's web root (read-only)
+- ./html:/usr/share/nginx/html:ro
+depends_on:
+# Wait for 'app' to start before starting 'web'
+- app
+# Backend: Python application server
+app:
+# Use the official Python 3.12 slim image
+image: python:3.12-slim
+environment:
+# Connection string uses the 'db' service name as the hostname
+- DATABASE_URL=postgres://db:5432/myapp
+volumes:
+# Named volume for persistent application data
+- app-data:/app/data
+# Database: PostgreSQL
+db:
+# PostgreSQL 15 from Docker Hub
+image: postgres:15
+volumes:
+# Named volume so database data survives container removal
+- pg-data:/var/lib/postgresql/data
+environment:
+# Required: sets the PostgreSQL superuser password
+- POSTGRES_PASSWORD=secret
+# Top-level 'volumes' key declares named volumes managed by Docker
+# These persist across 'docker compose down' unless you pass -v
+volumes:
+app-data:
+pg-data:
+```
+1. Start services `docker compose up -d`
+2. View running services `docker compose ps`
+3. View logs for all services `docker compose logs -f`
+4. Stop and remove all services `docker compose down`
+5. Stop and remove including volumes `docker compose down -v`
+
+<details><summary><b>Click to see Deliverable/Task  - Docker Compose</b></summary>
+<img width="1098" height="119" alt="image" src="https://github.com/user-attachments/assets/3be2c569-2528-414d-b5c1-eb4a4a5841b5" />
+ </details>
+
+# Reflection
+
+1. What did you like the most about this exercise?
+I thought it was cool to set up VMs. I have experience in the backend of Proxmox but I've never set up VMs that could be managed from a web interface on a Linux machine before. 
+
+2. What did you like the least about this exercise?
+At times I found that the lab documentation confused me. For example, there were a couple of things labelled as tasks that were installing and setting up docker or docker compose and within the same code block, uninstalling or shutting them down. For me, it was confusing whether all of it was the task or just the setup.
