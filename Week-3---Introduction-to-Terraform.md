@@ -1,0 +1,36 @@
+# Objective
+Last lab we set everything up by hand. This is not always the best option because it's not reproducible, not version-controlled, not scalable and not auditable. 
+
+# Clean Up
+We are going to remove all Docker containers, networks, volumes and images from Module 1. 
+
+## Docker Clean-Up
+1. Stop all running containers -> `sudo docker stop $(docker ps -q)`
+2. Remove all containers -> `sudo docker rm $(docker ps -aq)`
+3. Remove all images -> `sudo docker rmi $(docker images -q) -f`
+4. Remove all volumes -> `sudo docker volume rm $(docker volume ls -q)`
+5. Remove all networks (except default ones) -> `sudo docker network rm $(docker network ls | grep -v "bridge\|host\|none" | awk '/ / {print $1}')`
+6. Remove all build cache -> `sudo docker builder prune -a -f`
+
+## Libvirt Clean-Up
+1. List all VMs (running and stopped) -> `virsh list --all`
+2. Stop all running VMs -> `for i in $(virsh list --name --state-running); do virsh destroy "$i"; done`
+<img width="878" height="48" alt="image" src="https://github.com/user-attachments/assets/ccc60d69-a3bc-4a9b-9cfe-2fe7b94675ad" />
+3. Remove all VMs (undefine with associated storage) -> `virsh list --all --name | xargs -I {} virsh undefine {} --remove-all-storage`
+4. List all virtual networks -> `virsh net-list --all`
+5. Stop all active networks -> `virsh net-list --active --name | xargs -I {} virsh net-destroy {}`
+6. Remove all networks -> `virsh net-list --all --name | xargs -I {} virsh net-undefine {}`
+7. List all storage pools -> `virsh pool-list --all`
+8. Stop all active pools -> `virsh pool-list --active --name | xargs -I {} virsh pool-destroy {}`
+9. Remove all storage pools -> `virsh pool-list --all --name | xargs -I {} virsh pool-undefine {}`
+10. Delete all volumes in default pool -> `virsh vol-list default | awk 'NR>2 {print $1}' | xargs -I {} virsh vol-delete {} --pool default`
+11. Remove all snapshots for all VMs -> `virsh list --all --name | xargs -I {} virsh snapshot-list {} --name 2>/dev/null | xargs -I {} virsh snapshot-delete {} {}`
+12. Remove all saved VM states -> `virsh list --all --name | xargs -I {} virsh managedsave-remove {} 2>/dev/null`
+13. Clean up leftover disk images (careful - this deletes files!)
+13a.  Remove libvirt image files -> `rm -rf /var/lib/libvirt/images/*`
+13b. Remove qemu files -> `rm -rf /var/lib/libvirt/qemu/*`
+14. Nuclear option - remove everything:
+14a. Stop and remove all VMs -> `virsh list --running --name | xargs -I {} virsh destroy {} && virsh list --all --name | xargs -I {} virsh undefine {} --remove-all-storage`
+15. Remove all networks -> `virsh net-list --all --name | xargs -I {} virsh net-destroy {} 2>/dev/null && virsh net-list --all --name | xargs -I {} virsh net-undefine {}`
+16. Remove all storage pools and volumes -> `virsh pool-list --active --name | xargs -I {} virsh pool-destroy {} && virsh pool-list --all --name | xargs -I {} virsh pool-undefine {}`
+17. Clean disk images -> `sudo rm -rf /var/lib/libvirt/images/*`
