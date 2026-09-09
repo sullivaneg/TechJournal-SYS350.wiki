@@ -20,6 +20,5 @@ From the syllabus: "This advanced course will concentrate on current server base
 
 ## Module 3: 
 > [[Week 3 Notes]]<br>
-> [[]]<br>
-> [[]]<br>
-> [[]]
+> [[Week 3 - Introduction to Terraform ]]<br>
+
