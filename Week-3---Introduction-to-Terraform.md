@@ -35,4 +35,23 @@ We are going to remove all Docker containers, networks, volumes and images from 
 16. Remove all storage pools and volumes -> `virsh pool-list --active --name | xargs -I {} virsh pool-destroy {} && virsh pool-list --all --name | xargs -I {} virsh pool-undefine {}`<br>     
 17. Clean disk images -> `sudo rm -rf /var/lib/libvirt/images/*`<br>    
 
+## Nested Virtualization Cleanup
+1. Remove persistent nested virt config:     
+  * `sudo rm -f /etc/modprobe.d/kvm-intel.conf`    
+  * `sudo rm -f /etc/modprobe.d/kvm-amd.conf`    
+2. Verify nested virt is disabled after next reboot     
+  * `sudo modprobe -r kvm_intel 2>/dev/null`    
+  * `sudo modprobe kvm_intel 2>/dev/null`     
+  * `cat /sys/module/kvm_intel/parameters/nested`     
 
+
+## Full Verification
+*Click the drop downs to see the screenshot*
+<details><summary><b>Docker: Should Show Empty Lists</b></summary>
+<img width="745" height="270" alt="image" src="https://github.com/user-attachments/assets/046a3261-449e-4022-a999-a694d50ba37a" /></details>
+<details><summary><b>libvirt: Should show no VMs, only default network</b></summary>
+<img width="878" height="572" alt="image" src="https://github.com/user-attachments/assets/b058b18f-5092-41ba-be87-32dfb1a7984e" /></details>    
+<details><summary><b>libvirt: libvirtd should still be running</b></summary>
+<img width="603" height="79" alt="image" src="https://github.com/user-attachments/assets/e87fee74-9696-47ab-bedd-fd5e389843db" /></details>
+
+# 
