@@ -22,3 +22,14 @@ From the syllabus: "This advanced course will concentrate on current server base
 > [[Week 3 Notes]]<br>
 > [[Week 3 - Introduction to Terraform ]]<br>
 
+## Module 4: 
+> [[Week 4 Notes]]<br>
+> [[Week 4 - KVM and Terraform ]]<br>
+
+## Module 5: 
+> [[Week 5 Notes]]<br>
+> [[Week 5 - Docker Lamp Stack ]]<br>
+
+## Module 5: 
+> [[Week 6 Notes]]<br>
+> [[]]
