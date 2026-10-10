@@ -92,10 +92,10 @@ Add the disk copy to `main.tf` underneath the provider block<br>
   * `cd windows-client`
   * `terraform init`
   * `terraform apply -var "student_name=esullivan"`<br>
-<img width="559" height="94" alt="Screenshot 2026-10-08 at 10 15 35 PM" src="https://github.com/user-attachments/assets/af52fa87-8b57-4f66-9d20-b725ac5b60bb" />
-4. Destroy 
-  * `sudo mkdir -p /opt/images`
-  * `terraform destroy -var "student_name=esullivan"`<br>
+<img width="559" height="94" alt="Screenshot 2026-10-08 at 10 15 35 PM" src="https://github.com/user-attachments/assets/af52fa87-8b57-4f66-9d20-b725ac5b60bb" /><br>
+4. Destroy   
+  * `sudo mkdir -p /opt/images`    
+  * `terraform destroy -var "student_name=esullivan"`<br>   
 <img width="615" height="67" alt="Screenshot 2026-10-09 at 10 58 03 PM" src="https://github.com/user-attachments/assets/63e2a6f2-4e89-48fb-9a52-2c875b54b473" />
 
 # Git
