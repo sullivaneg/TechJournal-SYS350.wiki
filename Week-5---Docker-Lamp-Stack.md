@@ -1,6 +1,10 @@
 # Overview
 In this lab I will "Take a working LAMP stack built with Docker Compose and convert it to Terraform. Then scale it from one container to ten with a single variable change."
 
+#### Github Link
+* [module-4/lamp_stack_docker](https://github.com/sullivaneg/TechJournal-SYS350/tree/main/module-4/lamp-stack-docker)
+* [module-4/lamp_stack_terraform](https://github.com/sullivaneg/TechJournal-SYS350/tree/main/module-4/lamp-stack-terraform)
+
 ## Anatomy of the Compose File
 | Compose Directive       | Docker Concept        | What It Does                                                        |
 |-------------------------|-----------------------|---------------------------------------------------------------------|
