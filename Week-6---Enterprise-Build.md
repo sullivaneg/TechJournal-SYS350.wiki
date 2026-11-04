@@ -90,5 +90,27 @@ I have Gitea, MySQL, and Wordpress in my services because I am redoing the first
     > 
     > You do not write new resource blocks. The docker_container.service resource already handles every entry.
 
+### Phase 3 Deliverables
+<details><summary><b><u>Click Here: Terraform State List (Read Note)</u></b></summary>Again, I'm past this part so it's showing additional containers, I highlighted what should be created at this step.<br> <img width="890" height="106" alt="phase 3 terraform state list" src="https://github.com/user-attachments/assets/18879453-fec3-47eb-a83c-db3bc3f2771b" /></details>
+
+# Wordpress + MySQL
+Gitea runs alone, Wordpress needs a MySQL server, database name, user, and password at first boot. In Docker Compose you would declare both services and a shared network. To do this here, we are going to add MySQL and Wordpress as two entries on the same network segment in `services`.
+
+## Add to Terraform.tfvars
+1. Add MySQL to the `services` map<br>
+<img width="497" height="184" alt="MySQL" src="https://github.com/user-attachments/assets/73c687d4-8612-420a-8971-73fa5ea49e55" /><br>
+2. Add Wordpress to the `services` map<br>
+<img width="522" height="177" alt="Wordpress" src="https://github.com/user-attachments/assets/e7499433-3c92-427e-8c5a-8760808de56c" /><br>
+
+## Apply and Verify WordPress
+<details><summary><b><u>Click Here: Terraform Apply (Read Note)</u></b></summary>It's already running!<br> <img width="944" height="184" alt="wordpress apply" src="https://github.com/user-attachments/assets/e75664c2-21a9-4df0-a0c1-8869b159936d" /></details>
+<details><summary><b><u>Click Here: docker ps</u></b></summary><img width="875" height="76" alt="wordpress ps" src="https://github.com/user-attachments/assets/895b05a6-f6d6-4179-a3a2-e8f09361bbeb" /></details>
+<details><summary><b><u>Click Here: Navigate to WordPress in Browser</u></b></summary><img width="953" height="646" alt="wordpress browser" src="https://github.com/user-attachments/assets/edf47a7a-ce5b-46cc-bb90-217ab1597f80" /></details>
+
+## Cross-Network Isolation Check
+1. Get the MySQL Container IP on the Web Segment -> `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' esullivan-mysql`<br>
+<img width="1037" height="32" alt="mysql ip" src="https://github.com/user-attachments/assets/91c7fcbc-b787-40d1-ae04-0def18b1f915" /><br>
+2. Try to reach MySQL from a container on a different network -> `docker run --rm --network esullivan-devops-net curlimages/curl \ curl -m 3 http://<mysql-ip>:3306 || echo "Blocked (expected)"`<br> 
+<img width="880" height="131" alt="network segmentation" src="https://github.com/user-attachments/assets/4c9f71e8-7115-42c4-8bc8-d1ee4757c0e5" /><br>
 
 
