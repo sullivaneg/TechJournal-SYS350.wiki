@@ -54,3 +54,41 @@ We're going to define the variables we have been using in the main.tf file in th
 <details><summary><b><u>Click Here: Terraform Validate</u></b></summary><img width="547" height="37" alt="phase 2 tf validate" src="https://github.com/user-attachments/assets/f2c81fe3-0ca9-474a-a26c-8f54013cbe24" /></details>
 <details><summary><b><u>Click Here: Terraform Plan (Read Note)</u></b></summary>I have resources defined because as I mentioned, I am redoing the first part of this lab, therefore the Terraform Plan will show that resources are being allocated.<br> <img width="753" height="255" alt="phase 2 tf plan" src="https://github.com/user-attachments/assets/c1087f66-06b7-4e28-851b-0fcf3a6bfb3b" />
 </details>
+
+# Phase 3: Docker Networks and Containers
+## Add to Main.tf
+1. **Docker Network Resource**<br>
+Each segment in `var.networks` becomes one bridge network that is named using `student_name` and the segment key.<br>
+<img width="493" height="111" alt="docker network resource" src="https://github.com/user-attachments/assets/2f5930e2-2234-48d9-a41f-2ead0bc50bd9" /><br>
+2. **Docker Container Resource**<br>
+One resource block handles every service. `for_eac` iterates through `services`.<br>
+<img width="634" height="332" alt="Docker Container Resource" src="https://github.com/user-attachments/assets/9422eaab-55ed-47a6-9346-d6e5c6616d75" /><br>
+
+## Add Gitea to terraform.tfvars
+Gitea needs one container, one network, and two ports (HTTP and SSH).<br>
+<img width="507" height="168" alt="gitea" src="https://github.com/user-attachments/assets/8ef70b77-1037-4ab5-b163-6a9db9567594" /><br>
+
+## Plan and Apply
+I have Gitea, MySQL, and Wordpress in my services because I am redoing the first part of this lab. Therefore they will also initiate when I use terraform apply. I highlighted the parts that should be showing up at this step.<br>
+1. `terraform plan`<br>
+<img width="977" height="170" alt="phase 3 plan" src="https://github.com/user-attachments/assets/b15e8077-53fd-4ef0-8203-faa8aadb3cc8" /><br>
+2. `terraform apply` (If this part wasn't already created, this would show the creation of these resources)<br>
+<img width="955" height="186" alt="phase 3 apply" src="https://github.com/user-attachments/assets/a3ec0cc8-28ee-498d-9f51-946701bcd8e3" /><br>
+
+## Verify
+1. The Containers are running<br>
+<img width="949" height="74" alt="image" src="https://github.com/user-attachments/assets/ed9e1013-9b53-4bb7-8049-56d1844d5b5f" /><br>
+2. Networks were created<br>
+<img width="899" height="73" alt="phase 3 verify network" src="https://github.com/user-attachments/assets/c45af64e-2e69-4791-9aa0-d35bd3fa068d" /><br>
+3. Navigate to gitea via browser<br>
+<img width="866" height="464" alt="gitea browser" src="https://github.com/user-attachments/assets/143d4a0f-c70b-4951-a5d8-918eab9340f8" /><br>
+
+    > **Note**: Every Additional Docker Service will follow the same the same three steps
+    > 1. Pick a short key and an image from Docker Hub.
+    > 2. Assign a network segment and host ports from your range.
+    > 3. Add one entry to services in tfvars. Run terraform apply.<br>
+    > 
+    > You do not write new resource blocks. The docker_container.service resource already handles every entry.
+
+
+
