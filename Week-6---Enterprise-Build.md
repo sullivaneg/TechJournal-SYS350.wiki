@@ -160,4 +160,95 @@ Jellyfin destroyed:<br>
 
 <details><summary><b><u>Click Here: Navigate to Browser for All Services</u></b></summary>
 
+Gitea <IP>:3000<br>
+<img width="1039" height="541" alt="gitea again" src="https://github.com/user-attachments/assets/5c9a9313-f17c-41a6-b66a-da90af421f61" /><br>
+
+Draw.io <IP>:3001<br>
+<img width="1041" height="580" alt="drawio" src="https://github.com/user-attachments/assets/f3ae19f5-d6d1-45b5-aa9b-3afd5b80d736" /><br>
+
+VaultWarden <IP>:3002<br>
+Container is up and working, the actual API can't load without HTTPS (this might be a Safari browser setting).
+<img width="1039" height="652" alt="Vaultwarden" src="https://github.com/user-attachments/assets/fe72577c-5586-44e3-a31d-19a7e6e8e443" /><br>
+
+Stirling PDF <IP>:3003<br>
+<img width="1038" height="527" alt="stirling PDF" src="https://github.com/user-attachments/assets/4d153163-f5d8-4a67-9de5-f17f1c7fe04a" /><br>
+
+PrivateBin <IP>:3004<br>
+<img width="1037" height="654" alt="PrivateBin 2" src="https://github.com/user-attachments/assets/dafb8fb1-9630-4c8d-85de-54cb6d0d8e4a" /><br>
+
+WordPress <IP>:3007<br>
+<img width="1039" height="633" alt="WordPress" src="https://github.com/user-attachments/assets/b5ac140c-b145-43b1-9960-9bb13c1e5824" /><br>
+
+Grafana \<IP\>:3008<br>
+<img width="1039" height="543" alt="Grafana" src="https://github.com/user-attachments/assets/3ec1a0d2-b50d-4c9b-a773-8c5f065c30f0" /><br>
+
+Jellyfin <IP>:3009<br>
+<img width="1036" height="595" alt="jellyfin browser" src="https://github.com/user-attachments/assets/0634254e-6a8a-4677-96e2-0a1a1b6d6d4b" />
+
 </details>
+
+## Phase 5 Network Segmentation Tests
+I wasn't sure specifically what to test for this, but it said to test in the rubric.
+### Test 1: Test that the devops segment CAN'T reach the web segment (same as above)
+1. Get the MySQL Container IP on the web segment -> `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' esullivan-mysql`<br>
+<img width="1045" height="34" alt="Screenshot 2026-11-04 at 3 31 43 PM" src="https://github.com/user-attachments/assets/28c74e4a-ad27-452a-b8c1-65d6d1c37f86" /><br>
+2. Try to reach it from a container on devops-net<br>
+    > ```
+    > docker run --rm --network esullivan-devops-net curlimages/curl \
+    >     curl -m 3 http://172.18.0.2:3306 || echo "Blocked (expected)"
+    > ```
+    <img width="875" height="62" alt="Screenshot 2026-11-04 at 3 33 09 PM" src="https://github.com/user-attachments/assets/39bd1f21-7651-47b0-8f25-8c5697beb8ff" /><br>
+
+### Test 2: Test that devops CAN'T reach internal
+1. Get the MySQL Container IP on the internal segment -> `docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' esullivan-vaultwarden`<br>
+<img width="1045" height="34" alt="Screenshot 2026-11-04 at 3 31 43 PM" src="https://github.com/user-attachments/assets/28c74e4a-ad27-452a-b8c1-65d6d1c37f86" /><br>
+2. Try to reach it from a container on devops-net<br>
+    > ```
+    > docker run --rm --network esullivan-devops-net curlimages/curl \
+    >     curl -m 3 http://172.19.0.2:80 || echo "Blocked (expected)"
+    > ```
+    <img width="1053" height="61" alt="network segmentation" src="https://github.com/user-attachments/assets/c357b0bc-0fc3-49c2-a155-87b266777130" /><br>
+
+### Test 3: Test that devops CAN reach devops
+1. Try to reach it from a container on devops-net<br>
+    > ```
+    > docker run --rm --network esullivan-devops-net curlimages/curl \
+    >     curl -m 3 http://192.168.3.204:3000
+    > ```
+    <img width="933" height="311" alt="Screenshot 2026-11-04 at 3 38 36 PM" src="https://github.com/user-attachments/assets/8b4b8fbe-5a74-4fb9-891c-86ccf7630695" /><br>
+
+# KVM VM's & Cloud-Init
+1. Add the "libvirt_network.corp" resource to `main.tf`<br>
+<img width="655" height="306" alt="libvirt network" src="https://github.com/user-attachments/assets/57a936e1-9bb0-4029-aa13-4b85b83fe6d4" /><br>
+
+## Cloud-init
+Cloud-init is the first-boot agent built into Ubuntu cloud images. When the VM boots up, the cloud-init looks for the configuration drive, reads the files put there by Terraform and applies them. It's basically an installer that takes away the need for manual configuration such as hostname, user creation, package install, etc.
+
+2. Generate the Hash for the hashed password -> `openssl passwd -6`
+3. Create`cloud-init-server.yaml` file and add hashed password to hashed password section<br>
+<img width="1048" height="504" alt="cloud init 3" src="https://github.com/user-attachments/assets/b11a238d-a000-4773-9ce2-2074aa716a7b" /><br>
+
+## Cloud-Init Disk and Ubuntu Volumes
+4. Add `libvirt_cloudinit_disk.init` resource to `main.tf`<br>
+<img width="733" height="290" alt="ibvirt cloud init disk" src="https://github.com/user-attachments/assets/6546104a-3ad3-44e2-8964-aed8195b2842" /><br>
+
+5. Add `libvirt_volume.ubuntu_base` resource to `main.tf`<br>
+<img width="670" height="246" alt="libvirt volume ubuntu base" src="https://github.com/user-attachments/assets/5337a5b9-cb6a-41dc-bf06-4593abf84bfe" /><br>
+
+6. Add `libvirt_volume.vm_disk` resource to `main.tf`<br>
+<img width="671" height="246" alt="libvirt volume vm disk" src="https://github.com/user-attachments/assets/f9489152-6dd6-431d-84f7-b523911eff06" /><br>
+
+## Windows Disk Copies
+**Note**: Windows can't use cloud-init. Each Windows VM gets a full standalone copy of its image.<br>
+
+7. Add `terraform_data.windows_disk` resource to `main.tf`<br>
+<img width="677" height="262" alt="libvirt_data windows_disk" src="https://github.com/user-attachments/assets/cfe41a37-2e5e-48aa-8a45-ae02073fedcb" /><br>
+
+## Domain Resources
+**Note:** Windows VMs use UEFI and Ubuntu uses BIOS to keep firmware handling clear. Both set running = true so libvirt starts the domain after creation.
+
+8. Add `libvirt_domain.windows` to `main.tf`<br>
+
+
+
+
