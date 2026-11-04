@@ -102,7 +102,7 @@ Gitea runs alone, Wordpress needs a MySQL server, database name, user, and passw
 2. Add Wordpress to the `services` map<br>
 <img width="522" height="177" alt="Wordpress" src="https://github.com/user-attachments/assets/e7499433-3c92-427e-8c5a-8760808de56c" /><br>
 
-## Apply and Verify WordPress
+## Apply and Verify WordPress (Phase 4 Deliverables)
 <details><summary><b><u>Click Here: Terraform Apply (Read Note)</u></b></summary>It's already running!<br> <img width="944" height="184" alt="wordpress apply" src="https://github.com/user-attachments/assets/e75664c2-21a9-4df0-a0c1-8869b159936d" /></details>
 <details><summary><b><u>Click Here: docker ps</u></b></summary><img width="875" height="76" alt="wordpress ps" src="https://github.com/user-attachments/assets/895b05a6-f6d6-4179-a3a2-e8f09361bbeb" /></details>
 <details><summary><b><u>Click Here: Navigate to WordPress in Browser</u></b></summary><img width="953" height="646" alt="wordpress browser" src="https://github.com/user-attachments/assets/edf47a7a-ce5b-46cc-bb90-217ab1597f80" /></details>
@@ -113,4 +113,51 @@ Gitea runs alone, Wordpress needs a MySQL server, database name, user, and passw
 2. Try to reach MySQL from a container on a different network -> `docker run --rm --network esullivan-devops-net curlimages/curl \ curl -m 3 http://<mysql-ip>:3306 || echo "Blocked (expected)"`<br> 
 <img width="880" height="131" alt="network segmentation" src="https://github.com/user-attachments/assets/4c9f71e8-7115-42c4-8bc8-d1ee4757c0e5" /><br>
 
+# Add the Remaining Services
+| Service     | Image                              | Segment  | Internal | External |
+|-------------|------------------------------------|----------|----------|----------|
+| Draw.io     | jgraph/drawio:latest               | devops   | 8080     | 3001     |
+| Vaultwarden | vaultwarden/server:latest          | internal | 80       | 3002     |
+| StirlingPDF | frooodle/s-pdf:latest              | internal | 8080     | 3003     |
+| PrivateBin  | privatebin/nginx-fpm-alpine:latest | internal | 8080     | 3004     |
+| MySQL       | mysql:8.0                          | web      | 3306     | 3005     |
+| WordPress   | wordpress:latest                   | web      | 80       | 3006     |
+| Grafana     | grafana/grafana:latest             | internal | 3000     | 3007     |
+| Jellyfin    | jellyfin/jellyfin:latest           | internal | 8096     | 3008     |
 
+## Add to terraform.tfvars
+1. **Draw.io**<br>
+<img width="448" height="92" alt="drawio" src="https://github.com/user-attachments/assets/a78c4a81-e5b4-4f0d-b56a-45f0023ac497" /><br>
+
+2. **Vaultwarden**<br>
+Vaultwarden has two environment variables that need to be added, `ADMIN_TOKEN` and `I_REALLY_WANT_VOLATILE_STORAGE`<br>
+<img width="499" height="134" alt="vaultwarden" src="https://github.com/user-attachments/assets/6ce00d77-fc60-4fb8-9f74-672c1a9b9202" /><br>
+
+3. **StirlingPDF**<br>
+<img width="446" height="93" alt="stirlingpdf" src="https://github.com/user-attachments/assets/7b862300-90eb-4740-a8da-76f3055e8b58" /><br>
+
+4. **PrivateBin**<br>
+<img width="477" height="99" alt="privatebin" src="https://github.com/user-attachments/assets/cff0f7db-d11b-424a-8717-00485d5aa54b" /><br>
+
+5. **Grafana**: This one is one of my choices.<br>
+<img width="508" height="94" alt="grafana" src="https://github.com/user-attachments/assets/7cbd3a8b-fba7-4918-bba1-5e422aa37c17" /><br>
+
+6. **Jellyfin**: This is my other choice.<br>
+<img width="475" height="98" alt="jellyfin" src="https://github.com/user-attachments/assets/887bc71d-57a9-4f6f-a748-44c046f61a0b" />
+
+### Phase 5 Deliverables
+<details><summary><b><u>Click Here: Terraform Validate</u></b></summary>It's already running!<br> <img width="555" height="40" alt="phase 5 tf validate" src="https://github.com/user-attachments/assets/379b6895-aeca-4b16-9aeb-55efed8e4e84" /></details>
+<details><summary><b><u>Click Here: Terraform Apply (All Services)</u></b></summary> Services already started:<br> <img width="939" height="113" alt="phase 5 apply" src="https://github.com/user-attachments/assets/a614068d-e650-4d73-9047-990e54a6e89c" /><br> Services Starting:<br> <img width="649" height="98" alt="phase 5 apply 2" src="https://github.com/user-attachments/assets/b94be525-6f4b-4964-a2e1-daea58e4d259" /><br> </details>
+
+<details><summary><b><u>Click Here: Terraform Apply (One Service Commented Out)</u></b></summary>
+Jellyfin commented out:<br>
+<img width="515" height="100" alt="jellyfin commented" src="https://github.com/user-attachments/assets/52ba03af-1026-48fd-b2f3-c571078c5f93" /><br>
+Services already started:<br>
+<img width="995" height="195" alt="phase 5 services" src="https://github.com/user-attachments/assets/da00f37a-5603-4bc9-8ab4-a7f8a66676ca" /><br>
+Jellyfin destroyed:<br>
+<img width="943" height="156" alt="jellyfin destroyed" src="https://github.com/user-attachments/assets/88d69830-3eaf-4893-b5a7-791df44e8e72" />
+</details>
+
+<details><summary><b><u>Click Here: Navigate to Browser for All Services</u></b></summary>
+
+</details>
