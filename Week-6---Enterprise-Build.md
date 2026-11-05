@@ -20,6 +20,8 @@ In this lab I'm going to be building a Terraform project that deploys Docker ser
 <details><summary><b><u>Click Here: Terraform Init</u></b></summary><img width="742" height="282" alt="Phase 1 Terraform Init" src="https://github.com/user-attachments/assets/b1ac26ed-d3ba-43fc-9411-ec8a125110b4" /></details>
 <details><summary><b><u>Click Here: Terraform Validate</u></b></summary><img width="592" height="35" alt="Phase 1 Terraform Validate" src="https://github.com/user-attachments/assets/688a55d4-dfba-4118-948a-f33e66036264" /></details>
 
+*** 
+
 # Phase 2: Variables and the Control Panel
 ## Add to Main.tf
 1. **Service Variable**<br>
@@ -54,6 +56,8 @@ We're going to define the variables we have been using in the main.tf file in th
 <details><summary><b><u>Click Here: Terraform Validate</u></b></summary><img width="547" height="37" alt="phase 2 tf validate" src="https://github.com/user-attachments/assets/f2c81fe3-0ca9-474a-a26c-8f54013cbe24" /></details>
 <details><summary><b><u>Click Here: Terraform Plan (Read Note)</u></b></summary>I have resources defined because as I mentioned, I am redoing the first part of this lab, therefore the Terraform Plan will show that resources are being allocated.<br> <img width="753" height="255" alt="phase 2 tf plan" src="https://github.com/user-attachments/assets/c1087f66-06b7-4e28-851b-0fcf3a6bfb3b" />
 </details>
+
+*** 
 
 # Phase 3: Docker Networks and Containers
 ## Add to Main.tf
@@ -93,6 +97,8 @@ I have Gitea, MySQL, and Wordpress in my services because I am redoing the first
 ### Phase 3 Deliverables
 <details><summary><b><u>Click Here: Terraform State List (Read Note)</u></b></summary>Again, I'm past this part so it's showing additional containers, I highlighted what should be created at this step.<br> <img width="890" height="106" alt="phase 3 terraform state list" src="https://github.com/user-attachments/assets/18879453-fec3-47eb-a83c-db3bc3f2771b" /></details>
 
+*** 
+
 # Wordpress + MySQL
 Gitea runs alone, Wordpress needs a MySQL server, database name, user, and password at first boot. In Docker Compose you would declare both services and a shared network. To do this here, we are going to add MySQL and Wordpress as two entries on the same network segment in `services`.
 
@@ -112,6 +118,8 @@ Gitea runs alone, Wordpress needs a MySQL server, database name, user, and passw
 <img width="1037" height="32" alt="mysql ip" src="https://github.com/user-attachments/assets/91c7fcbc-b787-40d1-ae04-0def18b1f915" /><br>
 2. Try to reach MySQL from a container on a different network -> `docker run --rm --network esullivan-devops-net curlimages/curl \ curl -m 3 http://<mysql-ip>:3306 || echo "Blocked (expected)"`<br> 
 <img width="880" height="131" alt="network segmentation" src="https://github.com/user-attachments/assets/4c9f71e8-7115-42c4-8bc8-d1ee4757c0e5" /><br>
+
+*** 
 
 # Add the Remaining Services
 | Service     | Image                              | Segment  | Internal | External |
@@ -217,6 +225,8 @@ I wasn't sure specifically what to test for this, but it said to test in the rub
     > ```
     <img width="933" height="311" alt="Screenshot 2026-11-04 at 3 38 36 PM" src="https://github.com/user-attachments/assets/8b4b8fbe-5a74-4fb9-891c-86ccf7630695" /><br>
 
+*** 
+
 # KVM VM's & Cloud-Init
 1. Add the "libvirt_network.corp" resource to `main.tf`<br>
 <img width="655" height="306" alt="libvirt network" src="https://github.com/user-attachments/assets/57a936e1-9bb0-4029-aa13-4b85b83fe6d4" /><br>
@@ -227,28 +237,59 @@ Cloud-init is the first-boot agent built into Ubuntu cloud images. When the VM b
 2. Generate the Hash for the hashed password -> `openssl passwd -6`
 3. Create`cloud-init-server.yaml` file and add hashed password to hashed password section<br>
 <img width="1048" height="504" alt="cloud init 3" src="https://github.com/user-attachments/assets/b11a238d-a000-4773-9ce2-2074aa716a7b" /><br>
+4. Set up Terraform to generate the keypair by adding the following to `main.tf`<br>
+<img width="676" height="172" alt="Screenshot 2026-11-04 at 6 22 51 PM" src="https://github.com/user-attachments/assets/c4c4f25a-4c39-4798-bc96-40a33ce91d0b" /><br>
+
 
 ## Cloud-Init Disk and Ubuntu Volumes
-4. Add `libvirt_cloudinit_disk.init` resource to `main.tf`<br>
+5. Add `libvirt_cloudinit_disk.init` resource to `main.tf`<br>
 <img width="733" height="290" alt="ibvirt cloud init disk" src="https://github.com/user-attachments/assets/6546104a-3ad3-44e2-8964-aed8195b2842" /><br>
 
-5. Add `libvirt_volume.ubuntu_base` resource to `main.tf`<br>
+6. Add `libvirt_volume.ubuntu_base` resource to `main.tf`<br>
 <img width="670" height="246" alt="libvirt volume ubuntu base" src="https://github.com/user-attachments/assets/5337a5b9-cb6a-41dc-bf06-4593abf84bfe" /><br>
 
-6. Add `libvirt_volume.vm_disk` resource to `main.tf`<br>
+7. Add `libvirt_volume.vm_disk` resource to `main.tf`<br>
 <img width="671" height="246" alt="libvirt volume vm disk" src="https://github.com/user-attachments/assets/f9489152-6dd6-431d-84f7-b523911eff06" /><br>
 
 ## Windows Disk Copies
 **Note**: Windows can't use cloud-init. Each Windows VM gets a full standalone copy of its image.<br>
 
-7. Add `terraform_data.windows_disk` resource to `main.tf`<br>
+8. Add `terraform_data.windows_disk` resource to `main.tf`<br>
 <img width="677" height="262" alt="libvirt_data windows_disk" src="https://github.com/user-attachments/assets/cfe41a37-2e5e-48aa-8a45-ae02073fedcb" /><br>
 
 ## Domain Resources
 **Note:** Windows VMs use UEFI and Ubuntu uses BIOS to keep firmware handling clear. Both set running = true so libvirt starts the domain after creation.
 
-8. Add `libvirt_domain.windows` to `main.tf`<br>
+9. Add `libvirt_domain.windows` to `main.tf`<br>
+<img width="1130" height="928" alt="libvirt domain 1" src="https://github.com/user-attachments/assets/85bc6a8d-1335-441a-a0b1-83d46c747490" /><br>
+<img width="1125" height="579" alt="Screenshot 2026-11-04 at 4 36 44 PM" src="https://github.com/user-attachments/assets/6bcb1266-9ce1-4881-92ea-8cbf6484518a" /><br>
 
+10. Add `libvirt_domain.ubuntu` to `main.tf`<br>
+<img width="1076" height="741" alt="ubuntu domain" src="https://github.com/user-attachments/assets/8d0b5ed4-fce8-4b65-b33e-a0250f3ec835" /><br>
 
+11. Add the VM's to `terraform.tfvars`<br>
+<img width="601" height="202" alt="vms tfvars" src="https://github.com/user-attachments/assets/fdf4e5a1-07ef-414f-adca-c680703d3861" /><br>
+
+### Phase 6 Deliverables
+<details><summary><b><u>Click Here: Terraform Validate</u></b></summary><img width="553" height="36" alt="Screenshot 2026-11-04 at 6 24 50 PM" src="https://github.com/user-attachments/assets/c5a91d4c-feb8-4ffb-87fa-22ca73eb4214" /></details>
+<details><summary><b><u>Click Here: Terraform Plan</u></b></summary><img width="1058" height="328" alt="Screenshot 2026-11-04 at 6 27 27 PM" src="https://github.com/user-attachments/assets/38f7569b-c23f-4f7c-b1ea-853e0d7e83c8" /></details>
+
+*** 
+
+# Deploy and Verify
+(In main.tf this is called phase 5, I've been calling all of the big task sections, phases for this whole lab. That is why there is a mismatch in the phase numbers. 
+
+## Add to main.tf
+
+1. Add the `docker_services` block<br>
+<img width="595" height="175" alt="docker services" src="https://github.com/user-attachments/assets/5bc50f49-b5ff-4ff5-bd53-9c2d579e8b76" /><br>
+
+2. Add the `kvm_vms` block<br>
+<img width="841" height="125" alt="kvm vms" src="https://github.com/user-attachments/assets/7f42a4b6-4bd0-4ed2-9547-d76d2ebfb0dc" /><br>
+
+3. Add the `corp_network` block<br><img width="537" height="98" alt="Corp network" src="https://github.com/user-attachments/assets/b43f58b5-6bf3-4354-a46d-878146fc3c92" /><br>
+
+## Full Apply
+4. `terraform apply` 
 
 
