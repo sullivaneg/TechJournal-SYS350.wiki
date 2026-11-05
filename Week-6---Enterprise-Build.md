@@ -290,6 +290,25 @@ Cloud-init is the first-boot agent built into Ubuntu cloud images. When the VM b
 3. Add the `corp_network` block<br><img width="537" height="98" alt="Corp network" src="https://github.com/user-attachments/assets/b43f58b5-6bf3-4354-a46d-878146fc3c92" /><br>
 
 ## Full Apply
-4. `terraform apply` 
+4. `terraform apply` (It took a while to apply and my ssh timed out while I was away so I didn't get a screenshot right after, but I ran it again and here's everything that got created refreshing.<br>
+<img width="1031" height="432" alt="terraform apply" src="https://github.com/user-attachments/assets/a7685d9e-68cc-4682-b8e1-df98c1b14618" /><br>
+<details><summary><b><u>Click Here: Terraform Apply Outputs</u></b></summary>
+<img width="1168" height="864" alt="Screenshot 2026-11-05 at 6 39 40 PM" src="https://github.com/user-attachments/assets/78830e98-dfd4-4b4b-94a0-8ba0a0985b19" />
+<img width="712" height="301" alt="Screenshot 2026-11-05 at 6 40 01 PM" src="https://github.com/user-attachments/assets/3f385dd6-6cfd-4cd2-8095-cb3fe37bd969" />
+</details>
 
+### Phase 7 Verification / Deliverables
 
+<details><summary><b><u>Click Here: docker ps</u></b></summary><img width="1222" height="159" alt="Screenshot 2026-11-05 at 6 51 29 PM" src="https://github.com/user-attachments/assets/ecd1f988-d8db-4607-b8b7-f1f1a0851da5" /></details>
+
+<details><summary><b><u>Click Here: docker network ls --filter name=esullivan</u></b></summary>
+</details>
+
+<details><summary><b><u>Click Here: Terraform Apply (One Service Commented Out)</u></b></summary>
+Jellyfin commented out:<br>
+<img width="515" height="100" alt="jellyfin commented" src="https://github.com/user-attachments/assets/52ba03af-1026-48fd-b2f3-c571078c5f93" /><br>
+Services already started:<br>
+<img width="995" height="195" alt="phase 5 services" src="https://github.com/user-attachments/assets/da00f37a-5603-4bc9-8ab4-a7f8a66676ca" /><br>
+Jellyfin destroyed:<br>
+<img width="943" height="156" alt="jellyfin destroyed" src="https://github.com/user-attachments/assets/88d69830-3eaf-4893-b5a7-791df44e8e72" />
+</details>
