@@ -33,3 +33,7 @@ From the syllabus: "This advanced course will concentrate on current server base
 ## Module 5: 
 > [[Week 6 Notes]]<br>
 > [[Week 6 - Enterprise Build]]
+
+## Module 8: 
+> > [[Week 9 Notes]]<br>
+> [[Week 9 - Floci - AWS Emulator]]
