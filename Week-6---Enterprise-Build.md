@@ -1,6 +1,8 @@
 # Overview
 In this lab I'm going to be building a Terraform project that deploys Docker services and KVM virtual Machines.
 
+**Github Link:** [module-5/enterprise-build](https://github.com/sullivaneg/TechJournal-SYS350/tree/main/module-5)<br>
+
 **Note:** I did most of this lab but forgot to save my GitHub, so I need to start over, so certain screenshots might show information from further in the lab.
 ***
 # Set Up
