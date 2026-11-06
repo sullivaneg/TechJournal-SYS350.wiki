@@ -298,17 +298,20 @@ Cloud-init is the first-boot agent built into Ubuntu cloud images. When the VM b
 </details>
 
 ### Phase 7 Verification / Deliverables
-
-<details><summary><b><u>Click Here: docker ps</u></b></summary><img width="1222" height="159" alt="Screenshot 2026-11-05 at 6 51 29 PM" src="https://github.com/user-attachments/assets/ecd1f988-d8db-4607-b8b7-f1f1a0851da5" /></details>
-
-<details><summary><b><u>Click Here: docker network ls --filter name=esullivan</u></b></summary>
-</details>
-
-<details><summary><b><u>Click Here: Terraform Apply (One Service Commented Out)</u></b></summary>
-Jellyfin commented out:<br>
-<img width="515" height="100" alt="jellyfin commented" src="https://github.com/user-attachments/assets/52ba03af-1026-48fd-b2f3-c571078c5f93" /><br>
-Services already started:<br>
-<img width="995" height="195" alt="phase 5 services" src="https://github.com/user-attachments/assets/da00f37a-5603-4bc9-8ab4-a7f8a66676ca" /><br>
-Jellyfin destroyed:<br>
-<img width="943" height="156" alt="jellyfin destroyed" src="https://github.com/user-attachments/assets/88d69830-3eaf-4893-b5a7-791df44e8e72" />
-</details>
+1. `docker ps`<br>
+<img width="1222" height="159" alt="Screenshot 2026-11-05 at 6 51 29 PM" src="https://github.com/user-attachments/assets/ecd1f988-d8db-4607-b8b7-f1f1a0851da5" /><br>
+2. `docker network ls --filter name=esullivan`<br>
+<img width="897" height="73" alt="docker network" src="https://github.com/user-attachments/assets/766cfde8-99f6-40ee-a30a-5dca306a4f00" /><br>
+3. `virsh list --all`<br>
+<img width="628" height="97" alt="virsh list" src="https://github.com/user-attachments/assets/6de5ed72-0184-4271-bc38-99ac419abf36" /><br>
+4. `virsh net-list --all`<br>
+<img width="615" height="81" alt="virsh net list" src="https://github.com/user-attachments/assets/4a6c81e8-7bd6-41d6-b073-5b2a9dfb7c61" /><br>
+5. `virsh domifaddr esullivan-win-srv`<br>
+<img width="705" height="69" alt="domifaddr win-srv" src="https://github.com/user-attachments/assets/6f6e3e25-c5e1-4895-a661-436cc945e5b3" /><br>
+6. `virsh domifaddr esullivan-win11`<br>
+<img width="760" height="67" alt="domifaddr win11" src="https://github.com/user-attachments/assets/103ad07b-6ed0-4b1a-a6f9-81efed3c76c1" /><br>
+7. `virsh domifaddr esullivan-ubuntu-srv`<br>
+<img width="706" height="70" alt="domifaddr ubuntu" src="https://github.com/user-attachments/assets/2acec386-6790-4802-9402-8830fa88f289" /><br>
+8. `terraform state list`<br>
+<img width="827" height="329" alt="terraform state list" src="https://github.com/user-attachments/assets/a75e9cc2-98a7-4953-a113-72df83194b1d" /><br>
+9. <details><summary><b><u>Click Here: Pings Between VMs</u></b></summary> Windows Server (192.168.50.152) to Ubuntu (192.168.50.115) and Windows 11 Client (192.168.50.233):<br> <img width="560" height="696" alt="Screenshot 2026-11-05 at 7 43 44 PM" src="https://github.com/user-attachments/assets/6ae052aa-4bf4-4b2b-b677-42445972b89c" /><br> <br>Windows 11 Client (192.168.50.233) to Windows Server (192.168.50.152) and Ubuntu (192.168.50.115):<br><img width="873" height="684" alt="win client" src="https://github.com/user-attachments/assets/f189385c-1855-4321-b373-5f3cd8d25ddd" /><br><br>Ubuntu (192.168.50.115) to Windows 11 Client (192.168.50.233) and Windows Server (192.168.50.152):<br> <img width="588" height="269" alt="ubuntu" src="https://github.com/user-attachments/assets/8fb17332-9ede-4dc6-bc22-c4c5b72c1d0a" /><br> </details>
