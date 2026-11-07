@@ -1,6 +1,8 @@
 # Objective
 I'm setting up a ctfd instance on my server to use for a club event. I'm going to follow a similar setup process as I have in previous labs.
 
+** My Github Code:** [/SYS350/ctfd-project](https://github.com/sullivaneg/TechJournal-SYS350/tree/main/ctfd-project)
+
 **Sources**: 
 * [Ctfd's Docker-Compose.yaml file](https://github.com/CTFd/CTFd/blob/master/docker-compose.yml)
 * [Ctfd Documentation](https://docs.ctfd.io/docs/deployment/installation/)
