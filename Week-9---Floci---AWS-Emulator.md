@@ -179,11 +179,59 @@ floci's RDS service runs real database containers. When you create a PostgreSQL 
 ### Run Real Queries
 We have now connected and we have a real PostgreSQL 16 container. We are going to create a table, insert rows, and query them. 
     
+# Lab: RDS Databases
+floci's RDS service runs real database containers. When you create a PostgreSQL instance, floci starts a PostgreSQL Docker container. You connect to it with a standard client and run real SQL. It is not a mock. The default engine images are postgres:16-alpine for PostgreSQL and mysql:8.0 for MySQL.<br>
 
+### Create a PostgreSQl Instance
+1. Add rds to the endpoints block in `main.tf`<br>
+<img width="304" height="139" alt="Screenshot 2026-12-06 at 6 53 05 PM" src="https://github.com/user-attachments/assets/0496448f-d75f-4bb9-be79-120695e7b34d" /><br>
+2. Create a PostgreSQL Database<br>
+<img width="376" height="211" alt="Screenshot 2026-12-06 at 6 54 04 PM" src="https://github.com/user-attachments/assets/28a44868-1070-4d3c-b3f6-c63ffb18db4c" /><br>
+3. Output the endpoint so you know where to connect<br>
+<img width="351" height="60" alt="Screenshot 2026-12-06 at 6 54 57 PM" src="https://github.com/user-attachments/assets/a2ee72d5-b9ca-4baa-9179-fd30e0d5e64e" /><br>
 
+### Apply and verify
+1. `terraform apply`<br>
+<img width="705" height="231" alt="Screenshot 2026-12-06 at 7 03 53 PM" src="https://github.com/user-attachments/assets/b1006297-d211-4f0f-8496-5f4089c6f3c8" /><br>
 
+2. Watch the status until it reports available -> `aws rds describe-db-instances --endpoint-url http://localhost:4566`<br>
+<img width="878" height="328" alt="Screenshot 2026-12-06 at 7 05 08 PM" src="https://github.com/user-attachments/assets/8c0efdd5-5813-4a2e-b44b-60cfdde2d251" /><br>
 
+3. Read the connection details from Terraform output -> `terraform output db_endpoint`<br>
+<img width="520" height="33" alt="Screenshot 2026-12-06 at 7 06 02 PM" src="https://github.com/user-attachments/assets/45a741ba-baac-4c29-a042-f55fb924b602" /><br>
 
+4. Connect with psql (port 7001 is mapped to the host in Lesson 2) -> `docker run --rm -i --network host postgres:16-alpine \ psql "host=127.0.0.1 port=7001 user=admin dbname=appdb password=StudentPass123!"`<br>
 
+### Run Real Queries
+We have now connected and we have a real PostgreSQL 16 container. We are going to create a table, insert rows, and query them. 
 
+1. Create a table:<br>
+<img width="314" height="75" alt="Screenshot 2026-12-06 at 8 00 21 PM" src="https://github.com/user-attachments/assets/d78b0d6f-0189-4d5a-a64f-7ef280a07b99" /><br>
+2. Insert rows -> `INSERT INTO students (name) VALUES ('Alice'), ('Bob');`
+3. Query them back -> `SELECT * FROM students;`<br>
+<img width="223" height="95" alt="Screenshot 2026-12-06 at 8 02 39 PM" src="https://github.com/user-attachments/assets/a0a5881c-fe92-43bc-8e22-75dbe0d10eef" /><br>
 
+# Lab: PHP + Apache on EC2
+**Objectives:**<br>
+    * Install PHP and Apache in user_data with dnf
+    * Write user_data that deploys a PHP application
+    * Understand how user_data executes in the container
+    * Serve real PHP with Apache and verify with curl
+
+### Deploy a PHP App with user_data
+EC2 user_data is a script that runs when the instance boots. In floci it is base64-decoded and executed inside the container after the metadata service is ready. Write a script that installs PHP and Apache, creates a PHP page, and starts the services:<br>
+1. Add the PHP instance resource to `main.tf`<br>
+<img width="819" height="387" alt="Screenshot 2026-12-06 at 8 08 40 PM" src="https://github.com/user-attachments/assets/4775a6fc-8892-41a9-a45f-8622537d5727" /><br>
+
+### Deploy and Verify
+1. `terraform apply`<br>
+<img width="515" height="131" alt="Screenshot 2026-12-06 at 8 13 41 PM" src="https://github.com/user-attachments/assets/2dc1aa4e-adb0-4417-9119-6b8e20c3735b" /><br>
+
+2. Wait about 45 seconds for user_data to run, then find the container -> `docker ps | grep ec2-i-`<br>
+<img width="730" height="98" alt="Screenshot 2026-12-06 at 8 14 40 PM" src="https://github.com/user-attachments/assets/b26ee076-2af6-44b5-9702-d8102c06b56a" /><br>
+
+3. Confirm the marker file exists (user_data finished) -> `docker exec <container-id> cat /tmp/php-ready`<br>
+<img width="620" height="34" alt="Screenshot 2026-12-06 at 8 16 46 PM" src="https://github.com/user-attachments/assets/292898a5-b564-4772-a69a-8dc475efeb63" /><br>
+
+4. Verify the PHP page is served -> `docker exec <container-id> curl -s http://localhost:8080/`<br>
+<img width="716" height="35" alt="Screenshot 2026-12-06 at 8 15 44 PM" src="https://github.com/user-attachments/assets/cb373559-24ef-4022-a3d9-bb660b0d89ff" /><br>
