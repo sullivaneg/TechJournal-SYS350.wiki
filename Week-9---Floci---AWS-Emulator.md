@@ -1,6 +1,8 @@
 # Objective
 AWS skills are in high demand but there are barriers to learning them. Floci emulated 119 AWS services. Today we're going to use Terraform to set up Floci. 
 
+Code for this lab can be found [here](https://github.com/sullivaneg/TechJournal-SYS350/tree/main/module-8/floci)
+
 # Installing Floci
 We're going to install Floci using the Docker Compose method.<br>
 1. Create `docker-compose.yml`    
