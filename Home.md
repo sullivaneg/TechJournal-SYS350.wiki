@@ -37,3 +37,7 @@ From the syllabus: "This advanced course will concentrate on current server base
 ## Module 8: 
 > [[Week 9 Notes]]<br>
 > [[Week 9 - Floci - AWS Emulator]]
+
+## Module 9: 
+> [[Week 10 Notes]]<br>
+> [[Week 10 - Floci CI/CD]]
