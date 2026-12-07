@@ -8,6 +8,11 @@ By the end of Lesson 5 your workflow runs seven steps in order on every push to 
 6. **Plan.** Writes a saved plan file that the next step consumes.
 7. **Apply, Verify, Destroy.** Deploys to floci, proves the site and the database are there, then tears everything down.
 
+## Link to Deliverables
+* All screenshots can be found in this tech journal.
+* URL of my Github Repo on branch cicd-floci: (Here)[https://github.com/sullivaneg/TechJournal-SYS350/tree/cicd-floci]
+* Reflection is at the bottom of the tech journal.
+
 # Repo and Terraform Project
 ### Start in your Existing Repo
 1. We're going to be working in the top level of my existing class repo
@@ -231,3 +236,29 @@ As we can see in the results from our push after beat 4, it failed on the Verify
 <img width="806" height="427" alt="Screenshot 2026-12-07 at 3 17 14 PM" src="https://github.com/user-attachments/assets/2978793f-ce82-4f81-a746-b9bca1a09828" />
 </details>
 
+# Pull Requests and Gating
+### Two Events, One Workflow
+The `on:` block in our workflow names both push and pull_request against cicd-floci. 
+1. Branch off of cicd-floci -> `git checkout cicd-floci` -> `git checkout -b update-greeting`<br>
+2. Edit the paragraph under the h1 in site/index.html, then commit and push the branch
+<img width="585" height="170" alt="Screenshot 2026-12-07 at 3 21 26 PM" src="https://github.com/user-attachments/assets/85996cce-3f7f-4a59-a22c-4776342ff5fa" /><br>
+3. Add, Commit
+4. Push -> `git push -u origin update-greeting`<br>
+5. Check Github for the pull request banner: <br>
+<img width="799" height="171" alt="Screenshot 2026-12-07 at 3 23 36 PM" src="https://github.com/user-attachments/assets/052bdfa4-9ab6-4b59-9131-3506b0a1c56a" /><br>
+6. Open the pull request, set the base branch to `cicd-floci`, leave the compare as 'update-greeting' and create the pull request.<br>
+<img width="785" height="202" alt="Screenshot 2026-12-07 at 3 25 14 PM" src="https://github.com/user-attachments/assets/eb769844-0060-45ff-8273-e325b960c137" /><br>
+
+### Reading the PR Run
+When we created the pull request, it started an action in our workflow. As we can see, Apply, both Verify sites, and Destroy were skipped. This is because the condition from the 5th section `github.event_name == 'push'` is false. This is because the run was triggered by a pull request. So the github.event_name is `pull_request`.<br>
+<img width="1186" height="680" alt="Screenshot 2026-12-07 at 3 27 30 PM" src="https://github.com/user-attachments/assets/d3a18be0-56b7-4a35-879e-4dc219d94c43" /><br>
+
+### Merge and Watch cicd-floci
+We are going to merge the pull request. The merge is a push to cicd-floci, so a new run starts with github.event_name equal to 'push'. This should cause all of our steps to be successful.<br>
+1. Merge the pull request on GitHub. 
+2. `git checkout cicd-floci` -> `git pull`
+3. Find the action associated with the pull. It should be a completely green run.<br>
+<img width="1190" height="680" alt="Screenshot 2026-12-07 at 3 35 53 PM" src="https://github.com/user-attachments/assets/8a144aea-9568-4f19-bc45-bddc1594d669" /><br>
+
+# Reflection
+I actually had fun doing this lab, short of the Github outage. It was interesting to get to use features of GitHub I hadn't used before and understand what people mean when they talk about the CI/CD pipeline. With capstone deployment around the corner, it could be good to have this in my back pocket to help with deploying configurations of different boxes. 
