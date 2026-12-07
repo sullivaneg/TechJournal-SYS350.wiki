@@ -153,6 +153,31 @@ Create a security group that allows inbound HTTP, then launch an instance using 
     * `cat /etc/os-release | head -2`<br>
     <img width="463" height="44" alt="Screenshot 2026-12-06 at 6 50 40 PM" src="https://github.com/user-attachments/assets/21e0a763-a47e-4e51-bafb-047b6273efdd" /><br>
 
+# Lab: RDS Databases
+floci's RDS service runs real database containers. When you create a PostgreSQL instance, floci starts a PostgreSQL Docker container. You connect to it with a standard client and run real SQL. It is not a mock. The default engine images are postgres:16-alpine for PostgreSQL and mysql:8.0 for MySQL.<br>
+
+### Create a PostgreSQl Instance
+1. Add rds to the endpoints block in `main.tf`<br>
+<img width="304" height="139" alt="Screenshot 2026-12-06 at 6 53 05 PM" src="https://github.com/user-attachments/assets/0496448f-d75f-4bb9-be79-120695e7b34d" /><br>
+2. Create a PostgreSQL Database<br>
+<img width="376" height="211" alt="Screenshot 2026-12-06 at 6 54 04 PM" src="https://github.com/user-attachments/assets/28a44868-1070-4d3c-b3f6-c63ffb18db4c" /><br>
+3. Output the endpoint so you know where to connect<br>
+<img width="351" height="60" alt="Screenshot 2026-12-06 at 6 54 57 PM" src="https://github.com/user-attachments/assets/a2ee72d5-b9ca-4baa-9179-fd30e0d5e64e" /><br>
+
+### Apply and verify
+1. `terraform apply`<br>
+<img width="705" height="231" alt="Screenshot 2026-12-06 at 7 03 53 PM" src="https://github.com/user-attachments/assets/b1006297-d211-4f0f-8496-5f4089c6f3c8" /><br>
+
+2. Watch the status until it reports available -> `aws rds describe-db-instances --endpoint-url http://localhost:4566`<br>
+<img width="878" height="328" alt="Screenshot 2026-12-06 at 7 05 08 PM" src="https://github.com/user-attachments/assets/8c0efdd5-5813-4a2e-b44b-60cfdde2d251" /><br>
+
+3. Read the connection details from Terraform output -> `terraform output db_endpoint`<br>
+<img width="520" height="33" alt="Screenshot 2026-12-06 at 7 06 02 PM" src="https://github.com/user-attachments/assets/45a741ba-baac-4c29-a042-f55fb924b602" /><br>
+
+4. Connect with psql (port 7001 is mapped to the host in Lesson 2) -> `docker run --rm -i --network host postgres:16-alpine \ psql "host=127.0.0.1 port=7001 user=admin dbname=appdb password=StudentPass123!"`<br>
+
+### Run Real Queries
+We have now connected and we have a real PostgreSQL 16 container. We are going to create a table, insert rows, and query them. 
     
 
 
