@@ -143,11 +143,91 @@ I'm going to add four new steps to `.github/workflows/cicd.yml` underneath our l
 <img width="1078" height="609" alt="Screenshot 2026-12-07 at 2 09 11 PM" src="https://github.com/user-attachments/assets/f5f4fdb3-d7d1-4b9d-8045-ed7c68e9d01c" /><br>
 2. Move the lambda step above the Start Floci Step (that's where it is in the final workflow in the appendix) -> add, commit, push -> check workflow for success<br>
 <img width="575" height="183" alt="Screenshot 2026-12-07 at 2 15 53 PM" src="https://github.com/user-attachments/assets/322586c9-eb67-404b-a902-63b0f490c752" /><br>
-    * NOTE: Despite my push being successful and my commit going though (see here)[https://github.com/sullivaneg/TechJournal-SYS350/commit/11a4e12], it's not going to my workflows. I'm going to try to send an empty commit and see if that goes through.
+    * NOTE: Despite my push being successful and my commit going though (see here)[https://github.com/sullivaneg/TechJournal-SYS350/commit/11a4e12], it's not going to my workflows. I'm going to try to send a commit and see if that goes through.
     * `git commit --allow-empty -m "Retrigger CI"` -> `git push`<br> 
     * This also didn't publish an action to my workflow :(
     * My commits are doing something weird <br>
     <img width="1102" height="353" alt="Screenshot 2026-12-07 at 2 35 15 PM" src="https://github.com/user-attachments/assets/422e80e1-a529-4779-998b-4a82a3de81be" /><br>
-    * I found the issue I think:<br>
+    * I found the issue:<br>
     <img width="680" height="383" alt="Screenshot 2026-12-07 at 2 37 09 PM" src="https://github.com/user-attachments/assets/0a929609-ee7a-489a-9f99-e2ed46cbffe0" /><br>
+    * Update: <br>
+    <img width="680" height="383" alt="Screenshot 2026-12-07 at 2 37 09 PM" src="https://github.com/user-attachments/assets/a6ee3c2d-41e7-491a-ad40-643bec14d7cc" /><br>
+    * My retrigger CI action went through!
+
+### Break It On Purpose: The Missing Env Block (Beat 5)
+As we can see in the results from our push after beat 4, it failed on the Verify step. With no env: block, TF_VAR_student_name is unset, so the curl URL expands to http://localhost:4566/-course-website/index.html with an empty bucket name. floci returns 404, curl -f exits nonzero, and the step fails.br>
+<img width="1184" height="750" alt="image" src="https://github.com/user-attachments/assets/b14e2af9-8fcc-48eb-978a-a0e3dcb9ae96" /><br>
+
+1. Hardcode the bucket name temporarily.<br>
+<img width="506" height="67" alt="Screenshot 2026-12-07 at 2 52 10 PM" src="https://github.com/user-attachments/assets/d8ff9ad7-c2a9-4e19-96b0-bfe4ed4dfa75" /><br>
+2. Add, commit, push -> look for status in workflow. The Verify DynamoDB and Lambda step goes red with "You must specify a [AWS] region". The lab specifies that the error will be "Unable to locate credentials", but both errors seem to come from a lack of configuration for AWS settings.<br>
+<img width="1189" height="746" alt="Screenshot 2026-12-07 at 2 58 44 PM" src="https://github.com/user-attachments/assets/b08f557d-0eaf-4a9e-a6ed-0f0aad8fc323" /><br>
+
+3. To fix it, we are going to add an `env` block to `.github/workflows/cicd.yml` under `terraform:`, beside `runs-on:`<br>
+<img width="462" height="170" alt="Screenshot 2026-12-07 at 3 00 35 PM" src="https://github.com/user-attachments/assets/f0e9cbb2-30a1-4345-b4b3-f98308765fdc" /><br>
+4. Undo the hardcoded URL -> add, commit, push
+5. Success!<br>
+<img width="895" height="94" alt="Screenshot 2026-12-07 at 3 04 23 PM" src="https://github.com/user-attachments/assets/92616ff1-024d-49f4-b9d8-89ee0e4967c9" /><br>
+
+### Close the Loop with Destroy
+1. Add the Destroy step to `.github/workflows/cicd.yml` at the end. It will tear down everything the job created. <br>
+<img width="545" height="64" alt="Screenshot 2026-12-07 at 3 04 56 PM" src="https://github.com/user-attachments/assets/df3012a1-fbd9-43fb-879a-5c6174b4faf0" /><br>
+
+### The Full Green Run
+<img width="1195" height="679" alt="Screenshot 2026-12-07 at 3 11 50 PM" src="https://github.com/user-attachments/assets/c2453e50-2207-4ead-98de-b0fc9e27cb86" />
+
+<details>
+<summary>Click Here: Set Up Terraform</summary>
+<img width="637" height="89" alt="Screenshot 2026-12-07 at 3 12 38 PM" src="https://github.com/user-attachments/assets/4e5a8dec-301c-4b07-99f5-c28e64831512" />
+</details>
+
+<details>
+<summary>Click Here: Check Formatting</summary>
+<img width="318" height="67" alt="Screenshot 2026-12-07 at 3 12 44 PM" src="https://github.com/user-attachments/assets/e5477dfd-5244-4c29-aedd-86c77dab250e" />
+</details>
+
+<details>
+<summary>Click Here: Initialize</summary>
+<img width="721" height="340" alt="Screenshot 2026-12-07 at 3 12 26 PM" src="https://github.com/user-attachments/assets/0d88fe2c-1fd9-44a8-baf3-0b3c9cc9df63" />
+</details>
+
+<details>
+<summary>Click Here: Validate Configuration</summary>
+<img width="328" height="98" alt="Screenshot 2026-12-07 at 3 13 36 PM" src="https://github.com/user-attachments/assets/b8087af8-ae95-4443-8e80-50e40e179264" />
+</details>
+
+<details>
+<summary>Click Here: Build Lambda Package</summary>
+<img width="455" height="88" alt="Screenshot 2026-12-07 at 3 13 59 PM" src="https://github.com/user-attachments/assets/2456a4c8-3659-4a69-82cc-6882396847bd" />
+</details>
+
+<details>
+<summary>Click Here: Start Floci</summary>
+<img width="853" height="578" alt="Screenshot 2026-12-07 at 3 14 24 PM" src="https://github.com/user-attachments/assets/4ad52d11-7804-4ad1-80b3-618c041c40d7" />
+</details>
+
+<details>
+<summary>Click Here: Plan</summary>
+<img width="543" height="234" alt="Screenshot 2026-12-07 at 3 15 05 PM" src="https://github.com/user-attachments/assets/58f2065a-fb68-4ad3-b621-8cadf8e29f39" />
+</details>
+
+<details>
+<summary>Click Here: Apply</summary>
+<img width="765" height="474" alt="Screenshot 2026-12-07 at 3 15 27 PM" src="https://github.com/user-attachments/assets/1882a02f-0745-40de-ae28-e594869a7687" />
+</details>
+
+<details>
+<summary>Click Here: Verify S3 Website</summary>
+<img width="784" height="91" alt="Screenshot 2026-12-07 at 3 15 48 PM" src="https://github.com/user-attachments/assets/5bb65336-b227-4a5f-819c-60d5f730db11" />
+</details>
+
+<details>
+<summary>Click Here: Verify DynamoDB and Lambda</summary>
+<img width="805" height="404" alt="Screenshot 2026-12-07 at 3 16 39 PM" src="https://github.com/user-attachments/assets/c801b2ef-34ce-47d6-b855-0a6333bb1f23" />
+</details>
+
+<details>
+<summary>Click Here: Destroy</summary>
+<img width="806" height="427" alt="Screenshot 2026-12-07 at 3 17 14 PM" src="https://github.com/user-attachments/assets/2978793f-ce82-4f81-a746-b9bca1a09828" />
+</details>
 
