@@ -46,7 +46,55 @@ We have a completed `main.tf` we're going to copy this into `~/SYS350/main.tf`. 
     * `git add main.tf .gitignore .terraform.lock.hcl site/ lambda/`<br>
     * `git commit -m "Terraform project: S3 site, DynamoDB, Lambda"`
     * `git push -u origin cicd-floci`
-3. Confirm files made it to Github
+3. Confirm files made it to Github<br>
+<img width="794" height="656" alt="Screenshot 2026-12-07 at 11 41 11 AM" src="https://github.com/user-attachments/assets/27d1630e-24c8-4d2b-af52-c5157d6049c3" /><br>
+
+# First Workflow: fmt and validate
+My repo holds a Terraform project and nothing else. This lesson adds `.github/workflows/cicd.yml` with five steps: 
+1. Check out the code
+2. Install Terraform
+3. Check formatting
+4. Initialize
+5. Validate
+
+### Add the Workflow
+1. Create `.github/workflows` in `SYS350`
+2. `nano .github/workflows/cicd.yml`<br>
+<img width="619" height="387" alt="Screenshot 2026-12-07 at 11 45 19 AM" src="https://github.com/user-attachments/assets/2bcd7fb6-0cac-4fde-b784-f8aafd8a8365" /><br>
+3. git add, commit, and push
+4. TROUBLESHOOTING: My action failed with terraform Exit Code 3. Let's format some stuff<br>
+    * <img width="649" height="454" alt="Screenshot 2026-12-07 at 11 52 18 AM" src="https://github.com/user-attachments/assets/a7883b49-ae6f-428f-b753-594ccdc62c2f" /><br>
+    * Commit and push
+5. Success!<br>
+<img width="905" height="100" alt="Screenshot 2026-12-07 at 11 53 36 AM" src="https://github.com/user-attachments/assets/21aa0889-12c7-4dd6-a5fa-ed274d764b4b" /><br>
+
+### One Experiment; The Run that Never Starts
+"Before you break anything, watch what a wrong-branch push does. Nothing happens, which is a result, not a bug. The push trigger filters on branches: [cicd-floci], so a commit on main starts no run at all: not red, not green, no run to open. The missing run is the symptom of a branch filter, and the fix is to push the change to the branch the workflow watches."<br>
+1. A commit on main, where the branch filter cannot see it<br>
+    * `git checkout main`<br>
+    * `git commit --allow-empty -m "Does this trigger anything?"`<br>
+    * `git push origin main`<br>
+    * No new actions in GitHub
+2. We'll run this experiment again on the branch the workflow watches<br>
+    * `git checkout cicd-floci`<br>
+    * `git commit --allow-empty -m "Now on the lab branch"`<br>
+    * `git push origin cicd-floci`<br>
+    * <img width="897" height="101" alt="Screenshot 2026-12-07 at 12 21 03 PM" src="https://github.com/user-attachments/assets/b74639b1-c617-49ca-8679-ae522a644815" /> <br>
+
+### Break It On Purpose: Formatting (Beat 1)
+1. In `main.tf` break the formatting by changing `bucket = "${var.student_name}-course-website"` to `bucket="${var.student_name}-course-website"`<br>
+<img width="358" height="62" alt="Screenshot 2026-12-07 at 12 23 32 PM" src="https://github.com/user-attachments/assets/31d83319-1a3a-4273-bd83-71071c30f5f0" /><br>
+2. Commit and push
+3. Read the red Validate step. We can see that it gives us the file name that the formatting failed on:<br>
+<img width="1196" height="608" alt="Screenshot 2026-12-07 at 12 25 50 PM" src="https://github.com/user-attachments/assets/b45990ad-6c86-4d6d-bee6-23b48caa037b" /><br>
+4. Run `terraform fmt` _> `commit` -> `push`
+
+
+
+
+
+
+
 
 
 
