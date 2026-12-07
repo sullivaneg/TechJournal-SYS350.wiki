@@ -141,3 +141,13 @@ I'm going to add four new steps to `.github/workflows/cicd.yml` underneath our l
 ### Break It On Purpose: Step Ordering (Beat 4)
 1. Add, commit, and push -> Look for step failure. Apply goes red with "no such file or directory" for `lambda.zip`, because the Build Lambda step is after Apply. <br>
 <img width="1078" height="609" alt="Screenshot 2026-12-07 at 2 09 11 PM" src="https://github.com/user-attachments/assets/f5f4fdb3-d7d1-4b9d-8045-ed7c68e9d01c" /><br>
+2. Move the lambda step above the Start Floci Step (that's where it is in the final workflow in the appendix) -> add, commit, push -> check workflow for success<br>
+<img width="575" height="183" alt="Screenshot 2026-12-07 at 2 15 53 PM" src="https://github.com/user-attachments/assets/322586c9-eb67-404b-a902-63b0f490c752" /><br>
+    * NOTE: Despite my push being successful and my commit going though (see here)[https://github.com/sullivaneg/TechJournal-SYS350/commit/11a4e12], it's not going to my workflows. I'm going to try to send an empty commit and see if that goes through.
+    * `git commit --allow-empty -m "Retrigger CI"` -> `git push`<br> 
+    * This also didn't publish an action to my workflow :(
+    * My commits are doing something weird <br>
+    <img width="1102" height="353" alt="Screenshot 2026-12-07 at 2 35 15 PM" src="https://github.com/user-attachments/assets/422e80e1-a529-4779-998b-4a82a3de81be" /><br>
+    * I found the issue I think:<br>
+    <img width="680" height="383" alt="Screenshot 2026-12-07 at 2 37 09 PM" src="https://github.com/user-attachments/assets/0a929609-ee7a-489a-9f99-e2ed46cbffe0" /><br>
+
