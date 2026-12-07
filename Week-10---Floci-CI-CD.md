@@ -10,7 +10,7 @@ By the end of Lesson 5 your workflow runs seven steps in order on every push to 
 
 ## Link to Deliverables
 * All screenshots can be found in this tech journal.
-* URL of my Github Repo on branch cicd-floci: (Here)[https://github.com/sullivaneg/TechJournal-SYS350/tree/cicd-floci]
+* URL of my Github Repo on branch cicd-floci: [Here](https://github.com/sullivaneg/TechJournal-SYS350/tree/cicd-floci)
 * Reflection is at the bottom of the tech journal.
 
 # Repo and Terraform Project
