@@ -41,3 +41,7 @@ From the syllabus: "This advanced course will concentrate on current server base
 ## Module 9: 
 > [[Week 10 Notes]]<br>
 > [[Week 10 - Floci CI/CD]]
+
+## Module 10: 
+> [[Week 11 Notes]]<br>
+> [[Week 11 - CI/CD Local]]
